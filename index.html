@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RenoScale — 20–30 Qualified Leads in 60 Days</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f8f5f0;
+    --gold: #c9a84c;
+    --gold-light: #e8d5a3;
+    --gold-dark: #8a6f2e;
+    --gray: #6b6560;
+    --light: #f0ebe3;
+    --card: #ffffff;
+    --border: rgba(201,168,76,0.25);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 3rem;
+    background: rgba(10,10,10,0.92);
+    border-bottom: 0.5px solid var(--border);
+    backdrop-filter: blur(12px);
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--gold); letter-spacing: 0.04em; }
+  .nav-cta {
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--black); background: var(--gold);
+    padding: 0.55rem 1.4rem; border-radius: 2px; cursor: pointer;
+    text-decoration: none; transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold-light); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 3rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 55%; height: 100%;
+    background: radial-gradient(ellipse at 70% 40%, rgba(201,168,76,0.08) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before { content: ''; display: inline-block; width: 32px; height: 1px; background: var(--gold); }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 900;
+    line-height: 1.15;
+    color: var(--white);
+    max-width: 700px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em { color: var(--gold); font-style: normal; }
+  .hero-sub {
+    font-size: 1rem; color: rgba(248,245,240,0.6); max-width: 520px;
+    margin-bottom: 2.5rem; line-height: 1.75;
+  }
+  .hero-actions { display: flex; flex-direction: column; gap: 10px; max-width: 400px; }
+  .btn-primary {
+    background: var(--gold); color: var(--black);
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 1rem 2rem; border-radius: 2px; border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    text-align: center;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .hero-note { font-size: 0.75rem; color: rgba(248,245,240,0.35); text-align: center; }
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    border-top: 0.5px solid var(--border); padding-top: 2.5rem;
+  }
+  .stat-item { }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--gold); }
+  .stat-label { font-size: 0.78rem; color: rgba(248,245,240,0.45); margin-top: 2px; letter-spacing: 0.05em; }
+
+  /* FORM SECTION */
+  .form-section {
+    background: var(--light);
+    color: var(--black);
+    padding: 5rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .form-left h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 700; line-height: 1.25;
+    color: var(--black); margin-bottom: 1rem;
+  }
+  .form-left h2 em { color: var(--gold-dark); font-style: normal; }
+  .form-left p { font-size: 0.92rem; color: var(--gray); line-height: 1.7; margin-bottom: 1.5rem; }
+  .benefit-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .benefit-list li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 0.88rem; color: #3a3530;
+  }
+  .benefit-list li::before {
+    content: '';
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0; margin-top: 3px;
+  }
+  .form-card {
+    background: var(--black);
+    border-radius: 4px;
+    padding: 2.5rem;
+    border: 0.5px solid var(--border);
+  }
+  .form-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; color: var(--white);
+    margin-bottom: 0.4rem;
+  }
+  .form-card p { font-size: 0.8rem; color: rgba(248,245,240,0.4); margin-bottom: 1.5rem; }
+  .field {
+    width: 100%; background: rgba(248,245,240,0.06);
+    border: 0.5px solid rgba(201,168,76,0.2);
+    border-radius: 2px; padding: 0.85rem 1rem;
+    font-size: 0.88rem; color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    margin-bottom: 10px;
+    transition: border-color 0.2s;
+  }
+  .field:focus { outline: none; border-color: var(--gold); }
+  .field option { background: #1a1a1a; color: var(--white); }
+  .submit-btn {
+    width: 100%; background: var(--gold); color: var(--black);
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 1rem; border-radius: 2px; border: none; cursor: pointer;
+    margin-top: 6px; transition: background 0.2s;
+  }
+  .submit-btn:hover { background: var(--gold-light); }
+  .form-fine { font-size: 0.72rem; color: rgba(248,245,240,0.25); text-align: center; margin-top: 10px; }
+
+  /* HOW IT WORKS */
+  .how-section {
+    padding: 6rem 3rem;
+    background: var(--black);
+    position: relative;
+  }
+  .how-section::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--gold); }
+  .how-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 700;
+    color: var(--white); max-width: 520px; margin-bottom: 3.5rem; line-height: 1.3;
+  }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .step {
+    padding: 2rem; border: 0.5px solid var(--border); border-radius: 2px;
+    position: relative; transition: border-color 0.2s;
+  }
+  .step:hover { border-color: var(--gold); }
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 900; color: rgba(201,168,76,0.15);
+    position: absolute; top: 1rem; right: 1.25rem; line-height: 1;
+  }
+  .step h3 { font-size: 0.95rem; font-weight: 500; color: var(--white); margin-bottom: 0.6rem; }
+  .step p { font-size: 0.83rem; color: rgba(248,245,240,0.45); line-height: 1.65; }
+  .step-icon {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(201,168,76,0.12); border: 0.5px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem;
+  }
+  .step-icon svg { width: 16px; height: 16px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+
+  /* GUARANTEE */
+  .guarantee-section {
+    background: var(--gold);
+    color: var(--black);
+    padding: 5rem 3rem;
+    text-align: center;
+  }
+  .guarantee-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 900;
+    color: var(--black); margin-bottom: 1rem; line-height: 1.2;
+  }
+  .guarantee-section p {
+    font-size: 1rem; color: rgba(10,10,10,0.65);
+    max-width: 560px; margin: 0 auto 2rem; line-height: 1.7;
+  }
+  .guarantee-btn {
+    background: var(--black); color: var(--gold);
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 1rem 2.5rem; border-radius: 2px; border: none; cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .guarantee-btn:hover { opacity: 0.85; }
+
+  /* TESTIMONIAL */
+  .testimonial-section {
+    padding: 6rem 3rem;
+    background: #0f0e0c;
+  }
+  .testimonial-section .section-label { margin-bottom: 3rem; }
+  .testimonials { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .tcard {
+    background: rgba(248,245,240,0.03);
+    border: 0.5px solid var(--border);
+    border-radius: 2px; padding: 2rem;
+  }
+  .tcard-quote {
+    font-size: 0.88rem; color: rgba(248,245,240,0.7);
+    line-height: 1.75; margin-bottom: 1.25rem;
+    font-style: italic;
+  }
+  .tcard-author { font-size: 0.78rem; font-weight: 500; color: var(--gold); letter-spacing: 0.04em; }
+  .tcard-role { font-size: 0.72rem; color: rgba(248,245,240,0.3); margin-top: 2px; }
+
+  /* FAQ */
+  .faq-section {
+    padding: 6rem 3rem;
+    background: var(--black);
+  }
+  .faq-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 2.5vw, 2.2rem); font-weight: 700;
+    color: var(--white); margin-bottom: 3rem;
+  }
+  .faq-list { max-width: 680px; display: flex; flex-direction: column; gap: 0; }
+  .faq-item { border-top: 0.5px solid var(--border); padding: 1.25rem 0; }
+  .faq-item:last-child { border-bottom: 0.5px solid var(--border); }
+  .faq-q { font-size: 0.92rem; font-weight: 500; color: var(--white); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+  .faq-q span { color: var(--gold); font-size: 1.2rem; font-weight: 300; }
+  .faq-a { font-size: 0.83rem; color: rgba(248,245,240,0.45); line-height: 1.7; margin-top: 0.75rem; display: none; }
+  .faq-item.open .faq-a { display: block; }
+  .faq-item.open .faq-q span { transform: rotate(45deg); display: inline-block; }
+
+  /* FINAL CTA */
+  .final-cta {
+    padding: 6rem 3rem;
+    background: var(--black);
+    text-align: center;
+    border-top: 0.5px solid var(--border);
+  }
+  .final-cta .section-label { justify-content: center; margin-bottom: 1.25rem; }
+  .final-cta h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900;
+    color: var(--white); margin-bottom: 1rem; line-height: 1.2;
+  }
+  .final-cta h2 em { color: var(--gold); font-style: normal; }
+  .final-cta p { font-size: 0.92rem; color: rgba(248,245,240,0.45); margin-bottom: 2rem; }
+  .scarcity {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,168,76,0.08); border: 0.5px solid var(--border);
+    border-radius: 2px; padding: 0.6rem 1.2rem;
+    font-size: 0.78rem; color: var(--gold); letter-spacing: 0.06em;
+    margin-bottom: 2rem;
+  }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+  footer {
+    background: #060606;
+    border-top: 0.5px solid var(--border);
+    padding: 1.5rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  footer p { font-size: 0.75rem; color: rgba(248,245,240,0.2); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+  .hero-eyebrow { animation: fadeUp 0.6s ease both; }
+  .hero h1 { animation: fadeUp 0.6s 0.1s ease both; }
+  .hero-sub { animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-actions { animation: fadeUp 0.6s 0.3s ease both; }
+  .hero-stats { animation: fadeUp 0.6s 0.4s ease both; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .hero, .form-section, .how-section, .guarantee-section, .testimonial-section, .faq-section, .final-cta { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .form-section { grid-template-columns: 1fr; gap: 2rem; }
+    .steps { grid-template-columns: 1fr; }
+    .testimonials { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">RenoScale</div>
+  <a href="#form" class="nav-cta">Book free call</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Real estate lead generation — exclusive territories</div>
+  <h1>
+    <em>20–30 qualified</em> buyer &amp; seller leads in 60 days.
+    Or you don't pay.
+  </h1>
+  <p class="hero-sub">
+    Done-for-you Facebook ads, email follow-up, and appointments booked straight into your calendar. You show up — leads are already warm.
+  </p>
+  <div class="hero-actions">
+    <a href="#form" class="btn-primary">Claim your free strategy call →</a>
+    <p class="hero-note">30 min. No pitch. Just your pipeline plan. · 1 agent per area.</p>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">60</div>
+      <div class="stat-label">Days to results, guaranteed</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">20–30</div>
+      <div class="stat-label">Qualified leads delivered</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">$0</div>
+      <div class="stat-label">If we miss the target</div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section class="form-section" id="form">
+  <div class="form-left">
+    <h2>Fill your pipeline with <em>qualified</em> leads — not tyre-kickers</h2>
+    <p>We run targeted Facebook ads in your area, qualify every lead through an automated email sequence, and only send warm, appointment-ready prospects straight into your calendar.</p>
+    <ul class="benefit-list">
+      <li>Hyper-local buyer &amp; seller targeting in your exact area</li>
+      <li>Leads pre-qualified via email before they reach you</li>
+      <li>Appointments auto-booked into your real estate calendar</li>
+      <li>First leads within 7–14 days of going live</li>
+      <li>100% exclusive — one agent per city or zip code</li>
+      <li>If we miss the target, next month is free</li>
+    </ul>
+  </div>
+  <div class="form-card">
+    <h3>Get your free strategy call</h3>
+    <p>We'll map out your pipeline — no commitment required.</p>
+    <input class="field" type="text" placeholder="Your full name" />
+    <input class="field" type="email" placeholder="Email address" />
+    <input class="field" type="tel" placeholder="Phone number" />
+    <select class="field">
+      <option value="" disabled selected>How many leads do you get per month?</option>
+      <option>0–5 leads (I need to fix this fast)</option>
+      <option>5–15 leads (decent but want more)</option>
+      <option>15+ leads (I want to scale)</option>
+    </select>
+    <select class="field">
+      <option value="" disabled selected>What's your main focus?</option>
+      <option>Buyer leads</option>
+      <option>Seller leads</option>
+      <option>Both buyer &amp; seller leads</option>
+    </select>
+    <button class="submit-btn">Book my free strategy call →</button>
+    <p class="form-fine">No spam. No sales pressure. Just a 30-min pipeline plan.</p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+  <div class="section-label">The system</div>
+  <h2>Three steps. 60 days. A full pipeline.</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      </div>
+      <h3>We launch targeted Facebook ads</h3>
+      <p>Hyper-local campaigns targeting buyers and sellers in your specific market — crafted ad copy, creatives, and audiences set up in under 48 hours.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-icon">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </div>
+      <h3>Every lead is qualified via email</h3>
+      <p>Automated email follow-up sequences filter serious buyers and sellers from time-wasters — so only warm, ready prospects move forward.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-icon">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </div>
+      <h3>Appointment booked into your calendar</h3>
+      <p>Qualified leads book directly into your real estate calendar. You show up to a warm conversation — no chasing, no cold follow-up on your end.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section class="guarantee-section">
+  <h2>20–30 qualified leads in 60 days.<br>Or you don't pay.</h2>
+  <p>If we don't deliver your agreed lead target within 60 days, your next month is completely free. We carry the risk so you don't have to. That's how confident we are in this system.</p>
+  <a href="#form"><button class="guarantee-btn">Claim your free call →</button></a>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonial-section">
+  <div class="section-label">What agents say</div>
+  <div class="testimonials">
+    <div class="tcard">
+      <div class="tcard-quote">"Got 22 qualified leads in my first 45 days. Three turned into active buyers — one already closed. The email follow-up system did all the work before I even picked up the phone."</div>
+      <div class="tcard-author">James R.</div>
+      <div class="tcard-role">Realtor · Austin, TX</div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-quote">"I was sceptical — I'd tried ads before and burned money. This was completely different. The appointments that hit my calendar were actually serious. 2 listings in 60 days."</div>
+      <div class="tcard-author">Maria T.</div>
+      <div class="tcard-role">Listing Agent · Miami, FL</div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-quote">"The fact that they only work with one agent per area sealed it for me. I knew my competitors wouldn't be getting the same leads. Best decision I made this year."</div>
+      <div class="tcard-author">David K.</div>
+      <div class="tcard-role">Broker · Chicago, IL</div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-quote">"No tech skills needed at all. Everything was set up for me. I just check my calendar every morning and show up to the appointments. It's exactly what they promised."</div>
+      <div class="tcard-author">Sarah M.</div>
+      <div class="tcard-role">Buyer's Agent · Phoenix, AZ</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="section-label">Questions</div>
+  <h2>Everything you need to know</h2>
+  <div class="faq-list">
+    <div class="faq-item open">
+      <div class="faq-q" onclick="toggle(this)">Do I need any tech skills or experience with ads? <span>+</span></div>
+      <div class="faq-a">None at all. We handle everything — ad setup, copywriting, creatives, email follow-up sequences, and calendar integration. You just show up to the appointments we book.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggle(this)">How fast will I see my first leads? <span>+</span></div>
+      <div class="faq-a">Most agents see their first leads within 7–14 days of onboarding. Our campaigns go live within 48 hours — after that, leads start flowing through the system.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggle(this)">What exactly is "qualified"? How do you filter leads? <span>+</span></div>
+      <div class="faq-a">After a lead fills in the Facebook ad form, they enter an automated email sequence. The sequence asks qualifying questions about timeline, budget, and area. Only leads who respond positively get booked into your calendar — everyone else stays in nurture mode.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggle(this)">What if I'm already running ads and they aren't working? <span>+</span></div>
+      <div class="faq-a">Book a call. We'll audit your current setup for free and show you exactly where leads are dropping off. Most of the time it's not the ads — it's the follow-up system that's missing.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggle(this)">Is my area available? <span>+</span></div>
+      <div class="faq-a">We only take one agent per city or zip code — so availability is limited. Book a call now to check if your territory is still open. Once it's taken, we can't work with you until the current agent's contract ends.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggle(this)">What happens if you don't hit the target? <span>+</span></div>
+      <div class="faq-a">Simple: if we don't deliver 20–30 qualified leads within your first 60 days, your next month of service is completely free. No fine print, no excuses. We put our money where our mouth is.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="section-label">Last chance</div>
+  <div class="scarcity"><div class="dot"></div> Only 2 territory spots remaining this month</div>
+  <h2>Ready for <em>20–30 qualified</em><br>leads in 60 days?</h2>
+  <p>Book your free 30-min strategy call. We'll map your pipeline — no pitch, no pressure.</p>
+  <a href="#form"><button class="btn-primary" style="display:inline-block; padding: 1rem 3rem;">Book my free strategy call →</button></a>
+  <p style="margin-top: 1rem; font-size: 0.75rem; color: rgba(248,245,240,0.2);">One agent per area. Zero risk.</p>
+</section>
+
+<footer>
+  <p>© 2025 RenoScale. All rights reserved.</p>
+  <p>One agent per area. Zero risk.</p>
+</footer>
+
+<script>
+  function toggle(el) {
+    const item = el.parentElement;
+    item.classList.toggle('open');
+  }
+
+  document.querySelector('.submit-btn').addEventListener('click', function(e) {
+    e.preventDefault();
+    this.textContent = 'Booking your call...';
+    this.style.opacity = '0.7';
+    setTimeout(() => {
+      this.textContent = 'Call booked! Check your email.';
+      this.style.background = '#1D9E75';
+      this.style.color = '#fff';
+    }, 1200);
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.step, .tcard, .faq-item, .guarantee-section').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
